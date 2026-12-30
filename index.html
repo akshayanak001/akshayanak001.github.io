@@ -73,7 +73,15 @@ nav .links a:hover{color:var(--ink);background:var(--card2)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
 #themeBtn{flex:none;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;line-height:1;padding:0;transition:border-color .2s,transform .2s}
 #themeBtn:hover{border-color:var(--accent);color:var(--accent-text);transform:rotate(18deg)}
+#menuBtn{display:none;flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);padding:0;place-items:center}
+#menuBtn .bars{display:flex;flex-direction:column;gap:5px;align-items:center}
+#menuBtn .bars i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .28s ease,opacity .2s ease}
+nav.menu-open #menuBtn{border-color:var(--accent)}
+nav.menu-open #menuBtn .bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.menu-open #menuBtn .bars i:nth-child(2){opacity:0}
+nav.menu-open #menuBtn .bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 main{max-width:1220px;margin:0 auto;padding:0 22px}
+section,header.hero{scroll-margin-top:92px}
 section{padding:96px 0 20px;position:relative}
 section::before{content:"✦";position:absolute;top:36px;left:50%;transform:translateX(-50%);color:var(--accent-text);font-size:15px;text-shadow:0 0 16px var(--glow);z-index:1}
 section::after{content:"";position:absolute;top:44px;left:calc(50% - 50vw);right:calc(50% - 50vw);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 38%,transparent),transparent)}
@@ -298,13 +306,22 @@ footer .foot-row a:hover{color:var(--accent)}
   .folder-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:760px){
-  nav{left:10px;right:10px;gap:8px;padding:6px 8px}
-  nav .links a{padding:9px 7px;font-size:13px}
-  nav .links a:nth-child(1),nav .links a:nth-child(2),nav .links a:nth-child(5){display:none}
-  nav .logo{gap:10px;padding:6px 2px 6px 6px}
-  #themeBtn{width:38px;height:38px;min-height:38px;font-size:15px}
+  /* mobile nav: AK. left, theme toggle + hamburger right;
+     hamburger opens a dropdown panel with all five sections */
+  nav{top:10px;left:10px;right:10px;gap:8px;padding:7px 8px 7px 10px}
+  nav .logo{gap:12px;padding:4px 2px 4px 4px;font-size:19px}
+  nav .logo-star{width:34px;height:34px;font-size:18px}
+  #themeBtn{margin-left:auto;width:40px;height:40px;min-height:40px;font-size:16px}
+  #menuBtn{display:grid}
+  nav .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.38),0 0 26px var(--glow);transform-origin:top center}
+  nav.menu-open .links{display:flex;animation:menuIn .24s ease}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.985)}}
+  nav .links a{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:16px;font-weight:700;color:var(--ink);border-radius:16px}
+  nav .links a::after{content:"↗";color:var(--accent-text);font-weight:900}
+  nav .links a:active{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+  section,header.hero{scroll-margin-top:92px}
   section{padding:70px 0 10px}
-  .hero{padding-top:118px}
+  .hero{padding-top:128px}
   .tagline-pill{font-size:12.5px;padding:10px 16px;max-width:calc(100vw - 44px)}
   .hero-cta .see-projects{font-size:14px;padding:12px 20px}
   .about-grid,.proj-grid,.cert-list{grid-template-columns:1fr}
@@ -318,6 +335,9 @@ footer .foot-row a:hover{color:var(--accent)}
   .badge-rot{right:-14px;top:-30px;width:84px;height:84px}
   .badge-rot .core{width:40px;height:40px;font-size:19px}
   .acc-body p{padding-left:4px}
+}
+@media(max-width:380px){
+  nav .logo{font-size:18px;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -333,10 +353,11 @@ footer .foot-row a:hover{color:var(--accent)}
 
 <nav aria-label="Main">
   <a class="logo" href="#home"><span class="logo-star" aria-hidden="true">✳</span><span>AK<b>.</b></span></a>
-  <div class="links">
+  <div class="links" id="navLinks">
     <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
   </div>
   <button id="themeBtn" aria-label="Toggle light and dark mode" title="Light / dark mode">☀</button>
+  <button id="menuBtn" aria-label="Open section menu" aria-expanded="false" aria-controls="navLinks"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </nav>
 
 <main>
@@ -682,6 +703,27 @@ footer .foot-row a:hover{color:var(--accent)}
     var next=cur==="dark"?"light":"dark";
     document.documentElement.setAttribute("data-theme",next);
     themeBtn.textContent=next==="dark"?"☀":"☾";
+  });
+
+  /* mobile hamburger menu */
+  var navEl=document.querySelector("nav"),menuBtn=document.getElementById("menuBtn");
+  function setMenu(open){
+    navEl.classList.toggle("menu-open",open);
+    menuBtn.setAttribute("aria-expanded",open?"true":"false");
+    menuBtn.setAttribute("aria-label",open?"Close section menu":"Open section menu");
+  }
+  menuBtn.addEventListener("click",function(e){
+    e.stopPropagation();
+    setMenu(!navEl.classList.contains("menu-open"));
+  });
+  document.querySelectorAll("#navLinks a").forEach(function(a){
+    a.addEventListener("click",function(){setMenu(false)});
+  });
+  document.addEventListener("click",function(e){
+    if(navEl.classList.contains("menu-open")&&!navEl.contains(e.target))setMenu(false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape")setMenu(false);
   });
 
   /* greeting + name switch together, one button per language */
