@@ -64,7 +64,7 @@ nav{position:fixed;top:14px;left:16px;right:16px;z-index:100;display:flex;justif
 nav .logo{display:inline-flex;align-items:center;gap:14px;font-weight:900;font-size:20px;line-height:1;padding:6px 4px 6px 8px;text-decoration:none;letter-spacing:-.03em;white-space:nowrap}
 nav .logo b{color:var(--accent-text)}
 nav .logo-star{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:17px;line-height:1;box-shadow:0 0 16px var(--glow)}
-nav .links{display:flex;gap:2px}
+nav .links{display:flex;gap:2px;margin-left:auto}
 nav .links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:10px 13px;border-radius:999px;white-space:nowrap}
 nav .links a:hover{color:var(--ink);background:var(--card2)}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;text-decoration:none;border:1px solid var(--accent);transition:transform .2s,box-shadow .2s;white-space:nowrap}
@@ -263,6 +263,36 @@ footer .giant{font-size:clamp(34px,12vw,160px);font-weight:900;letter-spacing:-.
 footer .foot-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:22px 2px;color:var(--muted);font-size:14px;text-align:left}
 footer .foot-row a{color:var(--muted);text-decoration:none;font-weight:700;padding:6px 0}
 footer .foot-row a:hover{color:var(--accent)}
+/* minimal animation on all boxes: gentle lift + soft accent border glow */
+.about-main,.fact,.proj,.skill,.cert,.badge-card,.folder,.now-panel,.contact-box,.lang-box,.now-chips button,.contact-links a,.avail,.tags span,.pills span,.about-chips span{transition:transform .35s ease,border-color .3s ease,box-shadow .35s ease,opacity .55s ease,background-color .3s ease,color .3s ease}
+.acc-item{transition:background-color .3s ease,box-shadow .3s ease,opacity .55s ease,transform .55s ease}
+.acc-btn .n,.acc-btn .t{transition:transform .3s ease,color .3s ease}
+.acc-btn .x{transition:transform .3s ease,background-color .3s ease,border-color .3s ease,color .3s ease}
+.greet button{transition:background-color .25s ease,color .25s ease,transform .25s ease}
+@media(hover:hover) and (pointer:fine){
+  .about-main:hover,.fact:hover,.proj:hover,.skill:hover,.cert:hover,.folder:hover,.now-panel:hover,.lang-box:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.28),0 0 24px var(--glow)}
+  .contact-box:hover{transform:translateY(-3px);box-shadow:0 30px 68px rgba(28,158,82,.34),0 0 30px var(--glow)}
+  .badge-card:hover,.badge-card:focus-visible{transform:translateY(-4px) scale(1.02);border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 16px 36px rgba(0,0,0,.32),0 0 26px var(--glow)}
+  .badge-card:hover img,.badge-card:focus-visible img{transform:scale(1.05)}
+  .acc-item:hover{background:color-mix(in srgb,var(--accent) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .acc-item:hover .acc-btn .t{transform:translateX(4px)}
+  .acc-item:hover .acc-btn .x{border-color:var(--accent)}
+  .now-chips button:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.24),0 0 18px var(--glow)}
+  .contact-links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(4,20,10,.28)}
+  .avail:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 0 18px var(--glow)}
+  .tags span:hover,.pills span:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--ink)}
+  .about-chips span:hover{transform:translateY(-2px)}
+  .greet button:hover{color:var(--ink)}
+  .folder:focus-visible,.now-chips button:focus-visible,.contact-links a:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 0 24px var(--glow);outline:none}
+}
+.badge-card:active,.badge-card.pop{transform:translateY(-4px) scale(1.02);border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 16px 36px rgba(0,0,0,.32),0 0 26px var(--glow)}
+.badge-card:active img,.badge-card.pop img{transform:scale(1.05)}
+/* soft fade-up as each box scrolls into view (class added by script) */
+.will-reveal{opacity:0;transform:translateY(14px)}
+.will-reveal.in{opacity:1;transform:none}
+#modal.open .modal-card{animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.985)}}
+@media print{.will-reveal{opacity:1!important;transform:none!important}}
 @media(max-width:980px){
   .skill-grid{grid-template-columns:1fr 1fr}.badge-grid{grid-template-columns:repeat(3,1fr)}
   .folder-grid{grid-template-columns:repeat(3,1fr)}
@@ -291,7 +321,8 @@ footer .foot-row a:hover{color:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}.reveal,.will-reveal{opacity:1;transform:none}
+  .about-main:hover,.fact:hover,.proj:hover,.skill:hover,.cert:hover,.badge-card:hover,.folder:hover,.now-panel:hover,.contact-box:hover,.lang-box:hover,.now-chips button:hover,.contact-links a:hover,.avail:hover,.tags span:hover,.pills span:hover,.about-chips span:hover,.acc-item:hover .acc-btn .t{transform:none}
 }
 </style>
 </head>
@@ -355,10 +386,10 @@ footer .foot-row a:hover{color:var(--accent)}
 <!-- ABOUT -->
 <section id="about" class="reveal">
   <p class="kicker">01 — About</p>
-  <h2>Sri Lanka roots,<br><span class="accent">QA</span> ambitions ↗</h2>
+  <h2>Building my<br><span class="accent">QA</span> future ↗</h2>
   <div class="about-grid">
     <div class="about-main">
-      <p>I'm AK, from Sri Lanka, studying Computer Science in Tamil Nadu, India. I build live websites, create content, and I'm learning <span class="qa-word">QA</span> <em>and Salesforce</em> for my 2027 career start. Open for job opportunities in 2027.</p>
+      <p>I'm AK, from Sri Lanka, studying Computer Science in Tamil Nadu, India. I build live websites, create content, and I'm learning <span class="qa-word">QA and Salesforce</span> for my 2027 career start. Open for job opportunities in 2027.</p>
       <div class="about-chips">
         <span>🎓 BSc CS · 2027</span>
         <span>📍 Tamil Nadu, India</span>
@@ -757,6 +788,28 @@ footer .foot-row a:hover{color:var(--accent)}
       document.querySelectorAll(".now-chips button").forEach(function(x){x.classList.toggle("on",x===b)});
     });
   });
+
+  /* minimal box animation: soft fade-up as each box scrolls into view.
+     Boxes already on screen stay put; reduced-motion skips it entirely. */
+  (function(){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+    var boxes=document.querySelectorAll(".about-main,.fact,.proj,.skill,.acc-item,.cert,.badge-card,.folder,.now-chips button,.now-panel,.contact-box");
+    var io2=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        e.target.classList.add("in");
+        io2.unobserve(e.target);
+        setTimeout(function(){e.target.style.transitionDelay="";e.target.classList.remove("will-reveal","in")},820);
+      });
+    },{threshold:.05,rootMargin:"0px 0px 120px 0px"});
+    boxes.forEach(function(el,i){
+      if(el.getBoundingClientRect().top>window.innerHeight*0.92){
+        el.classList.add("will-reveal");
+        el.style.transitionDelay=((i%4)*55)+"ms";
+        io2.observe(el);
+      }
+    });
+  })();
 })();
 </script>
 </body>
