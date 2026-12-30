@@ -93,10 +93,10 @@ h2 .accent{color:var(--accent-text);text-shadow:0 0 34px var(--glow)}
 .spark{position:absolute;color:var(--accent-text);text-shadow:0 0 18px var(--glow);pointer-events:none;animation:twinkle 2.8s ease-in-out infinite}
 .spark.s1{top:16%;left:9%;font-size:22px}.spark.s2{top:30%;right:8%;font-size:17px;animation-delay:.9s}.spark.s3{top:58%;left:5%;font-size:15px;animation-delay:1.7s}.spark.s4{top:66%;right:6%;font-size:24px;animation-delay:.4s}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.72) rotate(24deg)}}
-.see-projects,.tagline-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;border:2px solid var(--accent);background:transparent;color:var(--ink);border-radius:999px;padding:11px 24px;font-size:15px;font-weight:800;text-decoration:none;overflow:hidden;animation:seeGlow 2.4s ease-in-out infinite;transition:background .25s,color .25s}
+.see-projects,.tagline-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;border:2px solid var(--accent);background:transparent;color:var(--ink);border-radius:999px;padding:11px 24px;font-size:15px;font-weight:800;text-decoration:none;overflow:hidden;animation:seeGlow 6s ease-in-out infinite;transition:background .25s,color .25s}
 .tagline-pill{margin:0 0 26px}
 .tagline-pill .tag-star{color:var(--accent-text);display:inline-block;animation:tagSpin 5s ease-in-out infinite}
-.see-projects::after,.tagline-pill::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,color-mix(in srgb,var(--accent) 38%,transparent),transparent);animation:seeShine 2.4s ease-in-out infinite;pointer-events:none}
+.see-projects::after,.tagline-pill::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,color-mix(in srgb,var(--accent) 38%,transparent),transparent);animation:seeShine 6s ease-in-out infinite;pointer-events:none}
 .see-projects:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .see-arrow{color:var(--accent-text);display:inline-block;animation:seeBounce 1.6s ease-in-out infinite}
 @keyframes seeGlow{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 26px var(--glow)}}
@@ -146,14 +146,14 @@ html[data-theme="light"] .about-main,html[data-theme="light"] .fact,html[data-th
 .about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:stretch}
 .about-main{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,4vw,46px);display:flex;flex-direction:column}
 .about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:34px}
-.about-chips span{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 15px;overflow:hidden;animation:chipOutline 2.8s ease-in-out infinite}
-.about-chips span:nth-child(2){animation-delay:.7s}
-.about-chips span:nth-child(3){animation-delay:1.4s}
-.about-chips span:nth-child(4){animation-delay:2.1s}
-.about-chips span::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(105deg,transparent,color-mix(in srgb,var(--accent) 30%,transparent),transparent);animation:seeShine 2.8s ease-in-out infinite;pointer-events:none}
-.about-chips span:nth-child(2)::after{animation-delay:.7s}
-.about-chips span:nth-child(3)::after{animation-delay:1.4s}
-.about-chips span:nth-child(4)::after{animation-delay:2.1s}
+.about-chips span{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 15px;overflow:hidden;animation:chipOutline 7s ease-in-out infinite}
+.about-chips span:nth-child(2){animation-delay:1.75s}
+.about-chips span:nth-child(3){animation-delay:3.5s}
+.about-chips span:nth-child(4){animation-delay:5.25s}
+.about-chips span::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(105deg,transparent,color-mix(in srgb,var(--accent) 30%,transparent),transparent);animation:seeShine 7s ease-in-out infinite;pointer-events:none}
+.about-chips span:nth-child(2)::after{animation-delay:1.75s}
+.about-chips span:nth-child(3)::after{animation-delay:3.5s}
+.about-chips span:nth-child(4)::after{animation-delay:5.25s}
 @keyframes chipOutline{0%,100%{border-color:var(--line);box-shadow:0 0 0 transparent}50%{border-color:var(--accent);box-shadow:0 0 18px var(--glow)}}
 .about-chips .open-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--glow);animation:pulse 1.8s infinite}
 .about-main p{font-size:clamp(21px,3vw,30px);line-height:1.45;font-weight:600;margin:0;letter-spacing:-.01em}
