@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://akshayanak001githubio.vercel.app/sitemap.xml
+Sitemap: https://akshayan-shanmugaraja.vercel.app/sitemap.xml
