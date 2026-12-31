@@ -118,6 +118,44 @@ section,header.hero{scroll-margin-top:92px}
 section{padding:96px 0 20px;position:relative}
 section::before{content:"✦";position:absolute;top:36px;left:50%;transform:translateX(-50%);color:var(--accent-text);font-size:15px;text-shadow:0 0 16px var(--glow);z-index:1}
 section::after{content:"";position:absolute;top:44px;left:calc(50% - 50vw);right:calc(50% - 50vw);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 38%,transparent),transparent)}
+/* animated ambient background on every section, in the hero's language:
+   breathing accent glow + slowly drifting grid/specks behind everything,
+   a soft glow blob and sparkle at each heading, a slow outlined asterisk
+   alternating sides, and a twinkling divider. All decorative, behind the
+   content, low opacity so text stays easy to read. */
+body::before{animation:ambientGlow 26s ease-in-out infinite alternate}
+@keyframes ambientGlow{from{opacity:.72;transform:scale(1)}to{opacity:1;transform:scale(1.045)}}
+body::after{animation:gridDrift 48s linear infinite}
+@keyframes gridDrift{to{background-position:124px 0,124px 0,34px 52px}}
+section>*{position:relative;z-index:1}
+section>.kicker{position:static}
+section::before{animation:dividerTwinkle 3.8s ease-in-out infinite}
+@keyframes dividerTwinkle{50%{opacity:.3;transform:translateX(-50%) scale(.72) rotate(40deg)}}
+section::after{background-size:200% 100%;animation:lineShimmer 9s linear infinite}
+@keyframes lineShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+section .kicker::before{display:inline-block;animation:spin 9s linear infinite}
+section:not(#contact)>.kicker::after{content:"✳";position:absolute;top:54px;right:-34px;z-index:0;font-size:clamp(130px,17vw,215px);line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--accent) 55%,transparent);opacity:.36;pointer-events:none;animation:spin 52s linear infinite}
+section:nth-of-type(even):not(#contact)>.kicker::after{right:auto;left:-44px;animation-direction:reverse}
+section:not(#contact) h2::before{content:"";position:absolute;z-index:-1;top:-110px;right:-140px;width:min(720px,120vw);aspect-ratio:1.45;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%);pointer-events:none;animation:secGlow 17s ease-in-out infinite alternate}
+section:nth-of-type(even):not(#contact) h2::before{right:auto;left:-140px;animation-direction:alternate-reverse}
+@keyframes secGlow{from{opacity:.65;transform:translate3d(0,0,0) scale(1)}to{opacity:1;transform:translate3d(-34px,22px,0) scale(1.07)}}
+section:not(#contact) h2::after{content:"✦";position:absolute;top:-30px;right:7%;font-size:20px;line-height:1;color:var(--accent-text);text-shadow:0 0 18px var(--glow);pointer-events:none;animation:twinkle 3.4s ease-in-out infinite}
+section:nth-of-type(even):not(#contact) h2::after{right:15%}
+section:nth-of-type(2) h2::after,section:nth-of-type(2)::before{animation-delay:-1.1s}
+section:nth-of-type(3) h2::after,section:nth-of-type(3)::before{animation-delay:-2s}
+section:nth-of-type(4) h2::after,section:nth-of-type(4)::before{animation-delay:-.6s}
+section:nth-of-type(5) h2::after,section:nth-of-type(5)::before{animation-delay:-2.7s}
+section:nth-of-type(6) h2::after,section:nth-of-type(6)::before{animation-delay:-1.6s}
+section:nth-of-type(7) h2::after,section:nth-of-type(7)::before{animation-delay:-.3s}
+section:nth-of-type(3) h2::before,section:nth-of-type(6) h2::before{animation-delay:-6s}
+section:nth-of-type(4) h2::before,section:nth-of-type(7) h2::before{animation-delay:-11s}
+@media(max-width:760px){
+  section:not(#contact)>.kicker::after{top:44px;right:-54px;font-size:124px;opacity:.27}
+  section:nth-of-type(even):not(#contact)>.kicker::after{right:auto;left:-58px}
+  section:not(#contact) h2::before{top:-80px;right:-90px}
+  section:nth-of-type(even):not(#contact) h2::before{right:auto;left:-90px}
+  section:not(#contact) h2::after{top:-24px;font-size:17px}
+}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-text);margin:0 0 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:999px;padding:7px 15px}
 .kicker::before{content:"✳";letter-spacing:0}
 h2{font-size:clamp(33px,8.6vw,72px);font-weight:900;letter-spacing:-.035em;line-height:1.0;margin:0 0 18px;text-wrap:balance}
@@ -409,6 +447,7 @@ footer .foot-row a:hover{color:var(--accent)}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}.reveal,.will-reveal{opacity:1;transform:none}
   .contact-star i{animation:none!important}
+  body::before,body::after,section::before,section::after,section .kicker::before,section>.kicker::after,section h2::before,section h2::after,.hero-star,.spark{animation:none!important}
   .about-main:hover,.fact:hover,.proj:hover,.skill:hover,.cert:hover,.badge-card:hover,.folder:hover,.now-panel:hover,.contact-box:hover,.lang-box:hover,.now-chips button:hover,.contact-links a:hover,.avail:hover,.tags span:hover,.pills span:hover,.about-chips span:hover,.acc-item:hover .acc-btn .t{transform:none}
 }
 </style>
